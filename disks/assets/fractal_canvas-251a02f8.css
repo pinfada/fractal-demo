@@ -1,0 +1,552 @@
+/* ================================
+   TOKENS & VARIABLES
+   ================================ */
+:root {
+  --fragment-bg: #0b0b0b;
+  --fragment-border: #27272a;
+  --fragment-shadow: 0 0 20px rgba(15, 23, 42, 0.6);
+  --fragment-shadow-hover: 0 0 30px rgba(148, 163, 184, 0.8);
+  --fragment-radius: 0.75rem;
+  --fragment-transition: box-shadow 0.2s ease, transform 0.15s ease, opacity 0.15s ease;
+  --badge-font-size: 9px;
+  --badge-radius: 3px;
+  /* Badge colors — WCAG AA (≥4.5:1) on #0b0b0b */
+  --color-badge-project-bg: rgba(59,130,246,0.18);
+  --color-badge-project-text: #93bbfd;
+  --color-badge-thought-bg: rgba(168,85,247,0.18);
+  --color-badge-thought-text: #d4a5ff;
+  --color-badge-mood-bg: rgba(251,146,60,0.18);
+  --color-badge-mood-text: #fdba74;
+  --color-badge-audio-bg: rgba(52,211,153,0.18);
+  --color-badge-audio-text: #6ee7b7;
+  --color-badge-video-bg: rgba(239,68,68,0.18);
+  --color-badge-video-text: #fca5a5;
+  --color-badge-veille-bg: rgba(6,182,212,0.18);
+  --color-badge-veille-text: #67e8f9;
+  --color-badge-finance-bg: rgba(234,179,8,0.18);
+  --color-badge-finance-text: #fde047;
+  --filter-bg-active: rgba(31,41,55,0.95);
+  --filter-bg-hover: rgba(31,41,55,0.7);
+  --filter-border-radius: 9999px;
+}
+
+/* ================================
+   LAYOUT & VIEWPORT
+   ================================ */
+.canvas-viewport {
+  width: 100%;
+  min-height: 100vh;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #333 transparent;
+  background: radial-gradient(circle at top, #020617 0, #020617 40%, #000 100%);
+}
+.canvas-viewport::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.canvas-viewport::-webkit-scrollbar-track {
+  background: transparent;
+}
+.canvas-viewport::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 3px;
+}
+.fractal-canvas {
+  position: relative;
+  width: 120vw;
+  min-height: 120vh;
+  padding-right: 320px;
+  padding-bottom: 240px;
+}
+
+/* ================================
+   FRAGMENT CARDS
+   ================================ */
+.fragment-card {
+  cursor: grab;
+  transition: var(--fragment-transition);
+  user-select: none;
+  -webkit-user-select: none;
+  border-radius: var(--fragment-radius);
+  background: var(--fragment-bg);
+  box-shadow: var(--fragment-shadow);
+  border: 1px solid var(--fragment-border);
+  outline: none;
+  opacity: 0;
+  min-width: 180px;
+  max-width: 520px;
+}
+.fragment-card-inner {
+  overflow: hidden;
+  border-radius: var(--fragment-radius);
+  position: relative;
+  content-visibility: auto;
+  contain-intrinsic-size: 0 200px;
+}
+.fragment-card:hover {
+  box-shadow: var(--fragment-shadow-hover);
+  z-index: 50;
+  transform: translateY(-1px);
+}
+.fragment-card--private {
+  border: 1px dashed rgba(239, 68, 68, 0.4);
+  opacity: 0.65;
+}
+.fragment-card--private:hover {
+  opacity: 0.9;
+}
+.fragment-private-badge {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #f87171;
+  background: rgba(127, 29, 29, 0.5);
+  padding: 1px 5px;
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 5;
+}
+.fragment-card.dragging {
+  cursor: grabbing;
+  box-shadow: 0 0 34px rgba(250, 250, 250, 0.16);
+  transform: scale(1.03);
+  opacity: 0.96;
+}
+.fragment-card:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.9);
+  outline-offset: 3px;
+  box-shadow: var(--fragment-shadow-hover);
+}
+.fragment-card-inner-hint {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(148, 163, 184, 0.8);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.fragment-card:hover .fragment-card-inner-hint {
+  opacity: 1;
+}
+
+/* Animation d'apparition — GPU-accelerated via translate3d */
+@keyframes fragmentFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fragment-card {
+    animation: fragmentFadeIn 0.5s ease-out forwards;
+  }
+}
+
+/* ================================
+   RESIZE HANDLE
+   ================================ */
+.resize-handle {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  cursor: se-resize;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.fragment-card:hover .resize-handle {
+  opacity: 0.6;
+}
+.resize-handle::after {
+  content: '';
+  position: absolute;
+  bottom: 3px;
+  right: 3px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid #94a3b8;
+  border-bottom: 2px solid #94a3b8;
+}
+
+/* ================================
+   BADGES
+   ================================ */
+.fragment-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--badge-radius);
+  font-size: var(--badge-font-size);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.badge-project {
+  background: var(--color-badge-project-bg);
+  color: var(--color-badge-project-text);
+}
+.badge-thought {
+  background: var(--color-badge-thought-bg);
+  color: var(--color-badge-thought-text);
+}
+.badge-mood {
+  background: var(--color-badge-mood-bg);
+  color: var(--color-badge-mood-text);
+}
+.badge-audio {
+  background: var(--color-badge-audio-bg);
+  color: var(--color-badge-audio-text);
+}
+.badge-video {
+  background: var(--color-badge-video-bg);
+  color: var(--color-badge-video-text);
+}
+.badge-veille {
+  background: var(--color-badge-veille-bg);
+  color: var(--color-badge-veille-text);
+}
+.badge-finance {
+  background: var(--color-badge-finance-bg);
+  color: var(--color-badge-finance-text);
+}
+
+/* ================================
+   HEADER (signature + filtres)
+   ================================ */
+.fractal-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  pointer-events: none;
+}
+.fractal-header > * {
+  pointer-events: auto;
+}
+.fractal-signature {
+  font-size: 10px;
+  color: #78859a; /* WCAG AA ≥4.5:1 on near-black backgrounds */
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+.fractal-nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-end;
+}
+.fragment-filters {
+  backdrop-filter: blur(14px);
+  background: radial-gradient(circle at top, rgba(15,23,42,0.95), rgba(15,23,42,0.6));
+  border-radius: 9999px;
+  padding: 6px 8px;
+  border: 1px solid rgba(31,41,55,0.8);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+}
+.fragment-filter-link {
+  font-size: 11px;
+  line-height: 1;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: var(--filter-border-radius);
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+.fragment-filter-link:hover {
+  background-color: var(--filter-bg-hover);
+  transform: translateY(-0.5px);
+}
+.fragment-filter-link--active {
+  background-color: var(--filter-bg-active);
+  color: #f9fafb;
+}
+
+/* ================================
+   CONNECTIONS OVERLAY
+   ================================ */
+.connections-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+.connection-line {
+  pointer-events: stroke;
+  cursor: pointer;
+  transition: stroke 0.15s ease, stroke-opacity 0.15s ease;
+}
+.connection-line:hover {
+  stroke: #ef4444;
+  stroke-opacity: 1;
+}
+.connection-preview {
+  pointer-events: none;
+}
+
+/* ================================
+   INTERACTION BAR
+   ================================ */
+.interaction-bar {
+  display: none;
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(75, 85, 99, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+}
+.interaction-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #9ca3af;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+.interaction-btn:hover {
+  color: #f9fafb;
+  background: rgba(255, 255, 255, 0.08);
+}
+.interaction-btn:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.9);
+  outline-offset: 2px;
+}
+.messages-panel {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: 280px;
+  max-height: 300px;
+  overflow-y: auto;
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(75, 85, 99, 0.4);
+  border-radius: 8px;
+  padding: 8px;
+  margin-top: 4px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+}
+.messages-list { margin-bottom: 8px; }
+.message-item {
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(75, 85, 99, 0.2);
+}
+.message-author {
+  font-size: 10px;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.message-content {
+  font-size: 12px;
+  color: #d1d5db;
+  margin: 2px 0 0;
+  line-height: 1.4;
+}
+.messages-textarea {
+  width: 100%;
+  height: 48px;
+  resize: none;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(75, 85, 99, 0.4);
+  border-radius: 6px;
+  color: #e5e7eb;
+  font-size: 12px;
+  padding: 6px 8px;
+}
+.messages-textarea:focus {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: -1px;
+}
+.messages-submit {
+  margin-top: 4px;
+  width: 100%;
+  padding: 4px;
+  background: rgba(99, 102, 241, 0.3);
+  border: 1px solid rgba(99, 102, 241, 0.4);
+  border-radius: 6px;
+  color: #c7d2fe;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.messages-submit:hover {
+  background: rgba(99, 102, 241, 0.5);
+}
+.messages-submit:focus-visible {
+  outline: 2px solid rgba(99, 102, 241, 0.9);
+  outline-offset: 2px;
+}
+
+/* ================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ================================ */
+@media (max-width: 768px) {
+  /* --- Header / Filtres --- */
+  .fractal-header {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 12px;
+    gap: 6px;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(12px);
+    pointer-events: auto;
+  }
+  .fractal-header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .fractal-nav-group {
+    align-items: stretch;
+  }
+  .fragment-filters {
+    border-radius: 8px;
+    padding: 4px 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    flex-wrap: nowrap;
+  }
+  .fragment-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .fragment-filter-link {
+    font-size: 10px;
+    padding: 6px 10px;
+    flex-shrink: 0;
+  }
+  /* --- Canvas → Flux vertical --- */
+  .canvas-viewport {
+    height: 100vh;
+    height: 100dvh; /* dynamic viewport height — excludes mobile browser chrome */
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 100px; /* space for fixed header */
+  }
+  .canvas-viewport::-webkit-scrollbar {
+    display: none;
+  }
+  .fractal-canvas {
+    width: 100%;
+    min-height: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 0 12px 120px;
+  }
+  .fractal-canvas .fragment-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100%;
+    cursor: default;
+    user-select: auto;
+    -webkit-user-select: auto;
+  }
+  /* --- Drag/Resize/Pan off --- */
+  .resize-handle {
+    display: none;
+  }
+  .fragment-card-inner-hint {
+    display: none;
+  }
+  .fragment-card.dragging {
+    transform: none;
+    box-shadow: var(--fragment-shadow);
+  }
+  .connections-overlay {
+    display: none;
+  }
+  /* --- Interaction bar: always visible, repositioned --- */
+  .interaction-bar {
+    display: flex !important;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    border-radius: 0;
+    background: rgba(15, 23, 42, 0.6);
+    border: none;
+    border-top: 1px solid var(--fragment-border);
+    box-shadow: none;
+    backdrop-filter: none;
+    padding: 8px 12px;
+    justify-content: center;
+  }
+  .interaction-btn {
+    font-size: 15px;
+    padding: 6px 12px;
+    -webkit-tap-highlight-color: transparent;
+  }
+  /* --- Messages panel: full width --- */
+  .messages-panel {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-height: 250px;
+    margin-top: 0;
+    border-radius: 0 0 var(--fragment-radius) var(--fragment-radius);
+    border: none;
+    border-top: 1px solid var(--fragment-border);
+  }
+}
+
+/* ================================
+   RESPONSIVE — SMALL (≤ 480px)
+   ================================ */
+@media (max-width: 480px) {
+  .fractal-canvas {
+    padding: 0 8px 100px;
+    gap: 12px;
+  }
+  .fragment-filter-link {
+    font-size: 9px;
+    padding: 5px 7px;
+  }
+}

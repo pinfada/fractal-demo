@@ -1,0 +1,20 @@
+{
+  "files": [
+    "400.html",
+    "404.html",
+    "406-unsupported-browser.html",
+    "422.html",
+    "500.html",
+    "icon.png",
+    "icon.svg",
+    "service-worker.js",
+    "zi-180.png",
+    "zi-192.png",
+    "zi-512.png",
+    "zi-maskable-512.png",
+    "zi-reader.js",
+    "zi-share-en.png",
+    "zi-share-fr.png",
+    "zi.svg"
+  ]
+}

@@ -1,0 +1,117 @@
+/* One line carries position. The paper remains visible behind the photograph. */
+body.paper :is(.photographs,.film,.sound-line) [hidden] {display:none!important}
+body.paper :is(.photographs,.film,.sound-line) :is(button,input,summary,select,a):focus-visible {
+  outline:1px solid currentColor;outline-offset:3px
+}
+body.paper :is(.photographs,.film,.sound-line) :is(.clock,.film-time,.cue-time,[aria-live]) {
+  font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:normal
+}
+body.paper .sound-line .transport button {font-size:clamp(22px,2.1vw,28px)!important}
+body.paper .sound-line .record-track {margin-block:.35em}
+body.paper .sound-line .cue-time {
+  position:absolute;bottom:100%;transform:translateX(-50%);pointer-events:none;
+  font-size:18px;color:var(--ink);background:var(--paper);padding-inline:.4em;z-index:1
+}
+body.paper .sound-line .sound-settings {margin:0;padding:0;border:0}
+body.zi.paper .sound-line .sound-settings summary {
+  display:flex;align-items:center;width:fit-content;cursor:pointer;min-height:44px;
+  list-style:none;text-decoration:underline!important;text-decoration-thickness:1px!important;
+  text-underline-offset:.32em;color:var(--dim)
+}
+body.paper .sound-line .sound-settings summary::-webkit-details-marker {display:none}
+body.paper .sound-line .sound-settings[open] summary {color:var(--ink)}
+body.paper .sound-line .sound-options {
+  justify-content:flex-start;max-width:31em;gap:.35em clamp(14px,2vw,24px)
+}
+body.paper .sound-line .sound-options input[type=range] {flex:1 1 100px;max-width:180px}
+body.paper .sound-line .sound-options label {margin-left:0}
+body.paper .sound-line .sound-options select {cursor:pointer}
+body.paper .sound-line .captions button {text-align:inherit!important}
+body.paper .sound-line .captions button[aria-current=true] {
+  text-decoration-color:var(--ink)!important;text-underline-offset:.35em
+}
+body.paper .film figcaption {gap:.3em 1em;justify-content:flex-start}
+body.paper .film figcaption button {order:0}
+body.paper .film .film-time {margin-left:auto}
+body.paper .film::after {
+  content:"";display:block;width:100%;height:1px;
+  background:linear-gradient(to right,#d8432b var(--played,0%),transparent var(--played,0%))
+}
+body.paper .sentence .passage .film video {margin-bottom:0}
+body.paper .photographs .photo-strip {scrollbar-width:none;overscroll-behavior-x:contain}
+body.paper .photographs .photo-strip::-webkit-scrollbar {display:none}
+body.paper .photographs .photo-strip > a {display:grid;place-items:center;cursor:zoom-in}
+body.paper .photographs .photo-strip > a:focus-visible {outline-offset:-2px}
+body.paper .photographs .photo-steps {gap:0 .75em;line-height:1.55}
+body.paper .photographs .photo-steps button {text-align:left}
+body.paper .photographs .photo-steps span {color:var(--dim)}
+html:has(dialog.light-table[open]) {overflow:hidden}
+body.paper .photo-strip dialog.light-table {
+  width:100vw;height:100dvh;max-width:none;max-height:none;box-sizing:border-box;
+  padding:max(2svh,env(safe-area-inset-top)) max(3vw,env(safe-area-inset-right)) max(2svh,env(safe-area-inset-bottom)) max(3vw,env(safe-area-inset-left));
+  inset:0;margin:0;background:transparent;overflow:hidden;font:400 18px/1.5 var(--serif)
+}
+body.paper .photo-strip dialog.light-table::backdrop {
+  background:var(--paper);background:color-mix(in srgb,var(--paper) 96%,transparent)
+}
+body.paper .photographs dialog.light-table[open] {
+  display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);gap:1svh
+}
+body.paper .photographs dialog.light-table .enlargement {
+  height:100%;width:100%;object-fit:contain;touch-action:pinch-zoom
+}
+body.paper .photographs dialog.light-table div {
+  padding:0;gap:0 2em;justify-content:center;flex-wrap:wrap;min-height:44px
+}
+body.paper .photographs dialog.light-table div button {order:0}
+body.paper .photographs dialog.light-table div span {color:var(--dim)}
+body.paper .photographs dialog.light-table div button:last-child {margin-left:auto}
+@media (max-width:540px) {
+  body.paper .photographs dialog.light-table div {gap:0 .8em;justify-content:space-between}
+  body.paper .photographs dialog.light-table div button:last-child {margin-left:0}
+  body.paper .photographs dialog.light-table div span {order:-1;flex:0 0 100%;text-align:center}
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.paper .photo-strip dialog.light-table[open]::backdrop {animation:paper-veil 430ms ease-out}
+  body.paper .sound-line .sound-settings[open] .sound-options {animation:paper-veil 350ms ease-out}
+  @keyframes paper-veil {from {opacity:0} to {opacity:1}}
+}
+
+body.paper figure.photographs {margin-inline:0;margin-block:clamp(28px,6svh,64px)}
+body.paper .photographs .photo-caption {
+  font:400 18px/1.65 var(--serif);color:var(--dim);text-wrap:pretty;
+  overflow-wrap:anywhere;white-space:pre-line;max-width:38em;margin:1em auto 0
+}
+body.paper .photographs dialog.light-table[open]:has(.photo-caption:not([hidden])) {
+  grid-template-rows:minmax(0,1fr) auto auto
+}
+body.paper .photographs dialog.light-table p.photo-caption {
+  font-size:18px;margin:0 auto;max-height:18svh;overflow:auto;overscroll-behavior:contain
+}
+body.paper .media-editor .photo-editor {border:none;margin:1.75em 0;padding:0;min-width:0}
+body.paper .media-editor .photo-editor legend {font-size:21px;padding:0;margin-bottom:.5em}
+body.paper .media-editor .photo-editor label {display:block;margin:1em 0}
+body.paper .media-editor .photo-editor input[type=number] {margin-left:1em;width:5em}
+body.paper .media-editor .photo-editor textarea {display:block;width:100%;margin-top:.4em;resize:vertical}
+body.paper .media-editor .selected-photos:empty + .photo-hint {display:none}
+
+body.paper .model-view {margin:1.75em 0;position:relative;font-size:clamp(18px,1.5vw,21px)}
+body.paper .model-view [hidden], .maquette [hidden] {display:none!important}
+body.paper .model-view figcaption,body.paper .model-tools {
+  display:flex;align-items:center;gap:.3em 1em;flex-wrap:wrap
+}
+body.paper .model-view figcaption::after {
+  content:"";height:1px;background:currentColor;opacity:.5;flex:1
+}
+body.paper .model-view figcaption span {font-variant-numeric:tabular-nums;opacity:.78}
+body.paper .model-view button {font:inherit;color:inherit;min-height:44px;background:transparent;
+  padding:0;border:0;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px;cursor:pointer}
+body.paper .model-stage {height:clamp(260px,48vw,55vh);width:100%}
+body.paper .model-stage canvas {display:block;width:100%;height:100%;cursor:grab}
+body.paper .model-stage canvas:active {cursor:grabbing}
+body.paper .model-view :focus-visible {outline:1px solid currentColor;outline-offset:3px}
+body.paper .model-tools {justify-content:center}
+@media (prefers-reduced-motion:no-preference) {
+  body.paper .model-stage:not([hidden]) {animation:open-model .65s cubic-bezier(.2,.7,.25,1)}
+  @keyframes open-model {from {clip-path:inset(0 0 100%)} to {clip-path:inset(0)}}
+}

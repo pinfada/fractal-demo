@@ -1,0 +1,285 @@
+/* The entrances share a measure, with room for a sentence at a time. */
+body.paper .entrance :is(.door-choice, .circle-settings) summary,
+body.paper #compose :is(.weight-choice, .continue-writing) summary {
+  display:block;
+  width:fit-content;
+  max-width:100%;
+  min-height:44px;
+  padding:6px 0;
+  line-height:1.55;
+  text-wrap:pretty;
+  cursor:pointer;
+  text-decoration:underline!important;
+  text-decoration-thickness:1px!important;
+  text-underline-offset:.32em;
+  text-decoration-color:color-mix(in srgb,currentColor 42%,transparent);
+  transition:text-decoration-color .35s;
+}
+body.paper .entrance details:is([open],:hover,:focus-within) > summary {text-decoration-color:currentColor}
+body.paper .entrance details.door-choice {margin:0 0 .45em}
+body.paper .entrance details.door-choice[open] {margin-bottom:1.8em}
+body.paper .entrance .door-choice + p {margin-top:1.4em}
+body.paper .entrance .door-choice form {max-width:29em;gap:.45em}
+body.paper .entrance .door-choice form:not(.mail-entry) input + label {margin-top:.7em}
+body.paper .entrance form input {min-height:44px}
+body.paper .entrance form input:not([type=file]) {font-size:21px}
+body.paper .entrance form button {order:initial;text-align:left}
+body.paper :is(.entry-hint,.draft-care,.space-left) {font-size:18px;color:var(--dim);line-height:1.65}
+body.paper .entrance .entry-hint {margin-bottom:.55em}
+body.paper .entrance .door-choice > p {max-width:32em}
+body.paper .entrance #compose .writing-question {
+  font-size:clamp(28px,3vw,44px);
+  line-height:1.42;
+  margin:0 0 1.15em;
+  text-wrap:balance;
+}
+body.paper #compose .compose {margin:0 0 2.4em}
+body.paper #compose .compose :is(.opening-word,.first-thought) {margin:0 0 1.35em;color:var(--dim)}
+body.paper #compose .compose :is(input[type=text],textarea) {
+  font-size:21px;
+  color:var(--ink);
+  line-height:1.6;
+  padding:6px 0;
+  max-width:100%;
+  min-height:48px;
+  caret-color:#d8432b;
+}
+body.paper #compose .compose textarea {field-sizing:content;max-height:58svh}
+body.paper #compose .compose .first-thought textarea {min-height:3.75em}
+body.paper #compose .compose .continue-writing textarea {min-height:7em}
+body.paper #compose .compose .space-left {text-align:right;display:block;margin-top:.4em}
+body.paper #compose .compose .media-editor {margin:1em 0;max-width:34em}
+body.paper #compose .compose .media-editor :is(p,label.pick) {font-size:18px}
+body.paper #compose .compose .media-editor p:first-child {margin:0;line-height:2}
+body.paper #compose .compose .media-editor [role=status] {margin:.5em 0}
+body.paper #compose .compose .media-editor :empty[role=status] {display:none}
+body.paper #compose .compose .media-editor audio[hidden] ~ [data-recorder-target=review] {display:none}
+body.paper #compose .compose .draft-care {font-size:18px;margin:1.75em 0 .2em}
+body.paper #compose .compose [data-recorder-target=save] {font-size:21px!important;text-align:left;text-wrap:pretty}
+body.paper #compose .compose .weight-choice[open] {max-width:26em}
+body.paper #compose .circle-settings[open] {margin-bottom:2em}
+body.paper .entrance :is(.door-choice,.circle-settings) {scroll-margin-top:10svh}
+body.paper #compose > p:not(.writing-question) {font-size:18px}
+body.paper #compose :is(.pick,button,summary) {touch-action:manipulation}
+body.paper #compose .media-editor .pick {display:inline-block;min-height:44px}
+body.paper #compose .media-editor .pick:focus-within {outline-offset:3px}
+
+/* Reading and writing are neighbouring rooms. */
+body.paper.studio {--paper:#fafaf8;background:var(--paper);font-size:18px}
+body.paper .studio-login,
+body.paper .reader-login {
+  max-width:34rem;
+  margin:clamp(32px,9vh,108px) auto 0;
+  font-size:21px;
+  line-height:1.65;
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+}
+body.paper .studio-login .studio-flash {margin-bottom:1.5em}
+body.paper .studio-login main > h1,
+body.paper .reader-login > h1,
+body.paper .studio-intro h1 {
+  font:400 clamp(36px,5.3vw,72px)/1.24 var(--serif);
+  letter-spacing:-.025em;
+  text-wrap:balance;
+  margin:0 0 .6em;
+}
+body.paper .studio-login main > p,
+body.paper .reader-login p {font-size:18px;line-height:1.7;color:var(--dim)}
+body.paper .studio-login main form,
+body.paper .reader-login form {width:100%;margin:1.5em 0 .75em;display:grid;justify-items:start;gap:.55em}
+body.paper .studio-login main input,
+body.paper .reader-login input {min-height:44px;font-size:21px;margin:0}
+body.paper .studio-login main label,body.paper .reader-login label {display:block;width:100%;margin:0}
+body.paper :is(.entrance,.studio-login,.reader-login) :is(input[type=email],input[type=text],input[type=password],textarea):focus-visible {
+  outline:0;
+  border-bottom:2px solid currentColor;
+  caret-color:#d8432b;
+}
+body.paper .studio-login main input + label {margin-top:.8em}
+body.paper .studio-login main #otp_code {text-align:left;font-size:30px;letter-spacing:.25em}
+body.paper .studio-login main button,body.paper .reader-login button {font-size:21px!important}
+body.paper :is(.studio-login,.reader-login) a {color:var(--ink);font-style:italic;display:inline}
+body.paper .studio-login ~ .return-thread,
+body.paper main:has(> .reader-login) .return-thread {margin:clamp(42px,8vh,94px) auto 0;max-width:34rem;font-size:18px}
+body.paper .reader-login + .return-thread {text-align:left}
+body.paper .library {max-width:42rem;margin:auto;overflow-wrap:anywhere}
+body.paper .library .library-row {gap:1em;align-items:baseline}
+body.paper .library .library-row a {font-size:21px}
+
+/* Studio */
+body.paper.studio .studio-flash {border:0;background:transparent;padding:0;color:var(--dim);font-size:18px;line-height:1.6}
+body.paper.studio .studio-grid {max-width:80rem;margin-inline:auto;gap:clamp(36px,6vw,104px)}
+body.paper.studio .studio-grid main {min-width:0}
+body.paper.studio .studio-menu {border:0}
+body.paper.studio .studio-menu nav a {font-size:18px;padding:8px 0;line-height:1.55;min-height:44px}
+body.paper.studio .studio-menu nav strong {font-size:18px;color:var(--dim);margin-top:1.5em;letter-spacing:normal}
+body.paper.studio .studio-menu nav :is(a[aria-current],a:hover) {color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+body.paper.studio .studio-intro {display:block;max-width:42rem}
+body.paper.studio .studio-intro .intent {font-size:clamp(21px,2vw,28px);line-height:1.7;text-wrap:pretty}
+body.paper.studio .studio-intro .intent a {font-style:italic;text-decoration:underline;text-underline-offset:.28em;text-decoration-thickness:1px}
+body.paper.studio .desk .counters {display:flex;flex-wrap:wrap;gap:.4em 1.5em;justify-content:flex-start;border:0;margin:1.8em 0 2.2em}
+body.paper.studio .desk .counters a {min-height:44px;padding:.4em 0;border:0;font:400 18px/1.6 var(--serif);display:inline;color:var(--dim)}
+body.paper.studio .desk .counters strong {display:inline;font-size:21px;color:var(--ink);letter-spacing:0}
+body.paper.studio .desk :is(.desk-row,.desk-row time,.desk-row small,.project-links) {font-size:18px}
+body.paper.studio .desk .desk-row {padding:1em 0;gap:.65em;line-height:1.6;align-items:baseline}
+body.paper.studio .desk .desk-row>span,body.paper.studio .desk .desk-row>.project-editor {font-size:21px}
+body.paper.studio .desk .desk-row :is(time,small) {color:var(--dim)}
+body.paper.studio .desk .desk-row .project-editor small {display:block;font-size:18px}
+body.paper.studio .desk .desk-row:hover :is(span,.project-editor) {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em}
+body.paper.studio main .voice-book form {padding:0;border:0}
+body.paper.studio .voice-book .space-y-4 {display:grid;gap:1em}
+body.paper.studio .voice-book canvas {width:100%;height:68px}
+body.paper.studio .voice-book audio {width:100%}
+body.paper.studio .voice-book input[type=file] {max-width:100%;font-size:18px}
+body.paper.studio .voice-book p {font-size:21px;line-height:1.65;max-width:34em}
+@media (max-width:860px) {
+  body.paper.studio .studio-menu summary {color:var(--ink);font-size:18px;text-decoration:underline;text-underline-offset:.32em;list-style:none}
+  body.paper.studio .studio-menu summary::-webkit-details-marker {display:none}
+  body.paper.studio .studio-menu nav {margin-bottom:2.5em}
+  body.paper.studio .studio-grid {margin-top:14px}
+  body.paper.studio .desk .desk-row {gap:.25em;display:grid}
+  body.paper.studio .desk .desk-row .project-links {margin-top:.5em}
+  body.paper.studio .desk .counters {column-gap:1em}
+}
+@media (prefers-reduced-motion:no-preference) {
+  body.paper .entrance :is(.door-choice,.continue-writing,.weight-choice,.circle-settings)[open] > :not(summary) {animation:studio-unfold .4s ease-out}
+}
+@keyframes studio-unfold {from{opacity:.42;transform:translateY(-3px)}}
+
+/* Public canvas. The Studio keeps its own spatial editing surface. */
+body.paper .reading-board {max-width:76rem;margin:auto;overflow-wrap:anywhere}
+body.paper .reading-board h1 {font-size:clamp(38px,6.3vw,86px);margin:.4em 0 .58em;line-height:1.25;text-wrap:balance}
+body.paper .reading-board nav {font-size:18px;gap:0 1.4em;align-items:baseline}
+body.paper .reading-board .topics {margin:0;padding:0;border:0}
+body.paper .reading-board .topics summary {display:inline-flex;min-height:44px;align-items:center;cursor:pointer;font-style:italic;list-style:none}
+body.paper .reading-board .topics summary::-webkit-details-marker {display:none}
+body.paper .reading-board .topics summary:is(:hover,:focus-visible),
+body.paper .reading-board .topics[open] summary {text-decoration:underline;text-underline-offset:.28em}
+body.paper .reading-board .topics[open] {flex-basis:100%}
+body.paper .reading-board .topics div {display:flex;flex-wrap:wrap;gap:0 1.2em}
+body.paper .reading-board .public-board {display:block;margin:clamp(24px,5vh,68px) 0}
+body.paper .reading-board article {
+  max-width:none;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(28px,6vw,100px);
+  align-items:baseline;background:none;margin:0;padding:clamp(32px,5vw,68px) 0;border:none;
+  border-top:1px solid color-mix(in srgb,var(--ink) 32%,transparent);scroll-margin-top:8vh
+}
+body.paper .reading-board h2 {margin:0;color:var(--ink);font:400 clamp(29px,3vw,46px)/1.32 var(--serif);text-wrap:balance}
+body.paper .reading-board h2 a {display:inline;color:inherit;text-decoration:none}
+body.paper .reading-board :is(h2,.board-threads) a:hover {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+body.paper .reading-board .board-threads {display:flex;align-items:baseline;gap:0 1em;font-size:18px;color:var(--dim);flex-wrap:wrap}
+body.paper .reading-board .board-threads a {display:inline-flex;align-items:center;min-height:44px;color:inherit}
+body.paper .reading-board .board-text {width:100%;min-width:0}
+body.paper .reading-board .board-text p {font:400 21px/1.72 var(--serif);text-wrap:pretty;margin:0 0 .75em}
+body.paper .reading-board .board-text :is(iframe,video) {width:100%;border:0;aspect-ratio:16/9}
+body.paper .reading-board .interaction-bar {display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.2em;margin:.7em 0 0;border:0;font-size:18px}
+body.paper .reading-board .interaction-bar a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.3em}
+body.paper .reading-board .interaction-bar button {font-size:18px!important}
+body.paper .reading-board .interaction-bar button:is([aria-pressed=false],[aria-expanded=false]) {text-decoration:none!important;color:var(--dim)!important}
+body.paper .reading-board .interaction-bar button span {margin-left:.22em;font-variant-numeric:tabular-nums}
+body.paper .reading-board [data-likes-count="0"] [data-fragment-interaction-target=likesCount],
+body.paper .reading-board [data-messages-count="0"] [data-fragment-interaction-target=messagesCount] {display:none}
+body.paper .reading-board .board-text :is(.board-access,.board-status,.messages-list,.messages-form p) {font-size:18px;color:var(--dim);line-height:1.65}
+body.paper .reading-board .messages-panel {margin-top:1.3em}
+body.paper .reading-board .messages-form {display:block;margin-top:1.3em}
+body.paper .reading-board .messages-form textarea {font-size:21px;width:100%;min-height:4em;display:block}
+body.paper .reading-board .message-item {margin-bottom:1em}
+@media (max-width:800px) {
+  body.paper .reading-board article {grid-template-columns:minmax(0,1fr);gap:1em}
+  body.paper .reading-board nav {column-gap:1em}
+  body.paper .reading-board .interaction-bar {column-gap:1em}
+}
+
+
+/* Keep each action with its punctuation, even inside the full-width entrance form. */
+body.paper .media-choices > span {white-space:nowrap}
+body.paper .media-choices button[hidden] + span {display:none}
+body.paper #compose .media-choices :is(label.pick,button),
+body.paper.studio main .media-choices :is(label.pick,button) {
+  display:inline;width:auto;min-height:0;margin:0;padding:0;line-height:inherit;vertical-align:baseline
+}
+body.paper.studio .note-register {overflow-wrap:anywhere;font:400 18px/1.6 var(--serif)}
+body.paper.studio .note-register :is(nav,.register-actions,form,.register-info) {
+  display:flex;align-items:baseline;flex-wrap:wrap;gap:0 1.15em;margin:0;padding:0;border:0
+}
+body.paper.studio .note-register :is(.register-actions,.add-note,.register-search) {margin:1em 0}
+body.paper.studio .note-register :is(a,button,label.file-choice) {
+  color:var(--ink)!important;background:transparent!important;display:inline-flex;align-items:center;
+  min-height:44px;font:400 18px/1.5 var(--serif);cursor:pointer;padding:0;margin:0;border:none
+}
+body.paper.studio .note-register :is(a:hover,a[aria-current],.add-note a,button,label.file-choice,.register-actions a) {
+  text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.3em
+}
+body.paper.studio .note-register label.file-choice {position:relative;max-width:100%}
+body.paper.studio .note-register label.file-choice:focus-within {outline:1px solid;outline-offset:3px}
+body.paper.studio .note-register .file-choice input {position:absolute;width:1px;height:1px;clip-path:inset(50%);padding:0}
+body.paper.studio .note-register input[type=search] {flex:1 1 12em;min-width:0;max-width:100%;font-size:18px}
+body.paper.studio .note-register table {width:100%;margin-top:1.6em}
+body.paper.studio .note-register td {padding:.8em 0;border-top:1px solid var(--line);font-size:21px}
+body.paper.studio .note-register td:last-child {width:6em;text-align:right}
+body.paper.studio .note-register .button_to {justify-content:flex-end}
+body.paper.studio .note-register :is(nav > span,.register-info span) {font-size:18px;color:var(--dim);background:none}
+@media(max-width:600px){
+  body.paper.studio .note-register :is(tr,td) {display:block}
+  body.paper.studio .note-register td:last-child {display:flex;gap:1.5em;width:auto;border:0;padding-top:0}
+}
+
+
+body.paper .arrange {margin:1em 0}
+body.paper .arrange summary {cursor:pointer;text-decoration:underline;text-underline-offset:.3em}
+body.paper .arrange .canvas-viewport {overflow:auto;width:100%;height:65vh;cursor:grab}
+body.paper .arrange .fractal-canvas {position:relative;width:max(100%,120vw);height:120vh}
+body.paper .arrange-title {position:absolute;background:var(--paper);padding:.5em;user-select:none;z-index:1;cursor:move}
+body.paper .arrange-title [data-resize-handle] {position:absolute;right:0;bottom:0;width:22px;height:22px;border-bottom:1px solid;cursor:ew-resize}
+body.paper .arrange .connections-overlay {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+body.paper .arrange .connection-line {stroke:var(--ink);opacity:.55;pointer-events:stroke;cursor:pointer}
+body.paper .arrange .connection-line:hover {stroke-width:3;opacity:1}
+
+/* Relier deux notes dans le Studio. */
+body.paper.studio .studio-connections {max-width:47rem;overflow-wrap:anywhere}
+body.paper.studio .studio-connections h2 {margin:2em 0 .6em;font-size:clamp(28px,3vw,40px);scroll-margin-top:2em}
+body.paper.studio .studio-connections h3 {font:400 clamp(22px,2vw,29px)/1.5 var(--serif);margin:0;text-wrap:pretty}
+body.paper.studio .studio-connections p {font:400 21px/1.65 var(--serif);margin:.5em 0;text-wrap:pretty}
+body.paper.studio .studio-connections :is(summary,p a,h3 a:hover) {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.27em}
+body.paper.studio .studio-connections summary {display:inline-flex;align-items:center;min-height:44px;cursor:pointer;list-style:none;font-size:18px}
+body.paper.studio .studio-connections summary::-webkit-details-marker {display:none}
+body.paper.studio .studio-connections form {margin:0;padding:0;border:0;display:block}
+body.paper.studio .studio-connections .manual-link {margin:1.6em 0}
+body.paper.studio .studio-connections .manual-link form {display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:.45em;margin-top:1em}
+body.paper.studio .studio-connections .manual-link select {width:100%;min-width:0;margin:0 0 .6em;font-size:21px}
+body.paper.studio .studio-connections :is(label,button) {font-size:18px!important}
+body.paper.studio .connection-pair {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1em 2em;align-items:baseline;padding:1.6em 0;border-top:1px solid var(--line)}
+body.paper.studio .connection-pair :is(em,summary,p) {font-size:18px;color:var(--dim)}
+body.paper.studio .connection-pair details p {color:var(--ink);font-size:21px;white-space:pre-line}
+@media (max-width:660px) {
+  body.paper.studio .connection-pair {grid-template-columns:minmax(0,1fr);gap:.4em}
+}
+
+body.paper.studio .curation {max-width:48rem;font:400 18px/1.65 var(--serif);overflow-wrap:anywhere}
+body.paper.studio .curation p {margin-block:1.2em}
+body.paper.studio .curation .proof {font-size:clamp(23px,2.1vw,32px);line-height:1.7;letter-spacing:-.02em;text-wrap:pretty}
+body.paper.studio .proof .chosen {text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+body.paper.studio .proof .space {display:inline-block;width:2em;border-bottom:1px solid var(--dim)}
+body.paper.studio .curation details {border-top:1px solid var(--line);margin:0;padding:1em 0}
+body.paper.studio .curation summary {font-size:22px;cursor:pointer}
+body.paper.studio .proof-actions {display:flex;flex-wrap:wrap;gap:0 1.5em;margin-block:1.5em}
+body.paper.studio .phrase-inputs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5em 1.25em;align-items:baseline}
+body.paper.studio .phrase-inputs label:nth-last-child(-n+2) {grid-column:1/-1}
+body.paper.studio .phrase-inputs input:not([type=checkbox]) {display:block;width:100%;font-size:20px}
+body.paper.studio .phrase-inputs input[type=checkbox] {width:18px;height:18px;accent-color:var(--ink)}
+body.paper.studio .curation textarea {display:block;width:100%;font-size:19px;min-height:5em}
+@media(max-width:640px){
+  body.paper.studio .phrase-inputs {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.paper.studio .phrase-inputs label:first-child {grid-column:1/-1}
+}
+
+.maquette {margin-bottom:1.5em;overflow-wrap:anywhere}
+.maquette [hidden] {display:none!important}
+.maquette img {max-width:100%;height:auto;margin:1em auto}
+
+.discovery img {display:block;width:100%;height:auto;margin:1em 0}
+.discovery fieldset {min-width:0;margin-block:1.75em}
+.discovery .search-preview {border-block:1px solid currentColor;padding-block:1em;overflow-wrap:anywhere}
+.discovery .search-preview p {margin:.3em 0}
+.discovery .search-preview [data-headline] {font-size:1.24em;line-height:1.35}
+.discovery [data-count] {font-variant-numeric:tabular-nums}

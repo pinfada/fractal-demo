@@ -1,0 +1,21 @@
+{
+  "name": "fractal",
+  "baseName": "base-3.3-r2",
+  "kernel": "https://pinfada.github.io/railsbox-assets/base-3.3-r2/base-3.3-r2-vmlinuz",
+  "initrd": "https://pinfada.github.io/railsbox-assets/base-3.3-r2/base-3.3-r2-initrd",
+  "disk": "https://pinfada.github.io/railsbox-assets/base-3.3-r2/base-3.3-r2.ext2.zst",
+  "diskSize": 1790967808,
+  "appDisk": "disks/fractal-app-250e68d52b35.ext2.zst",
+  "appDiskSize": 536870912,
+  "cmdline": "root=/dev/sda rw console=ttyS0 init=/opt/rib/guest-init.sh net.ifnames=0 quiet loglevel=4",
+  "memoryMb": 1024,
+  "mountPath": "/fractal-demo/app",
+  "database": "sqlite3",
+  "builtAt": "2026-12-29T01:36:37Z",
+  "diskChunkSize": 4194304,
+  "appDiskChunkSize": 4194304,
+  "state": "disks/fractal-split-state-5b4f910407a5.bin.gz",
+  "stateFor": "2026-12-29T01:36:37Z",
+  "stateForAppDiskSha256": "250e68d52b354ea86e874792d0e0eb4bbd27d1315852ee0e18206d8054a1feae",
+  "appDiskSha256": "250e68d52b354ea86e874792d0e0eb4bbd27d1315852ee0e18206d8054a1feae"
+}
